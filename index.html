@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Thanksgiving Safety Check - Event Safety Planner by The Snag Tag</title>
+<meta name="description" content="4 real safety checks for your Thanksgiving day. Free, about 2 minutes, no signup.">
+<link rel="canonical" href="https://thesnagtag-coder.github.io/vo8265SC/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Snag Tag">
+<meta property="og:title" content="The Thanksgiving Safety Check | The Snag Tag">
+<meta property="og:description" content="4 real safety checks, about 2 minutes. Free, no signup.">
+<meta property="og:url" content="https://thesnagtag-coder.github.io/vo8265SC/">
+<meta property="og:image" content="https://thesnagtag.com/event-safety-planner/check/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2030%2030%22%3E%3Cpath%20d%3D%22M6%204h12l8%208v14H6z%22%20fill%3D%22%238A5B70%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2210%22%20r%3D%222.6%22%20fill%3D%22%23F3F5EF%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Work+Sans:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#5c6b52; --accent-dark:#4f5d46; --accent-rgb:92,107,82; --clay:#b5714a;
+  --bg:#faf8f4; --surface:#FFFFFF; --surface-2:#f2efe8; --tile:#FFFFFF;
+  --ink:#2c2a25; --ink-mid:#565247; --ink-soft:#6b6558; --line:#e3ddd0;
+  --safe:#5c8a5a; --safe-bg:#e9f1e6;
+  --flag:#b5474a; --flag-bg:#fbe9e6;
+}
+body[data-mode="dark"]{
+  --accent:#9db089; --accent-dark:#84a06e; --accent-rgb:157,176,137;
+  --bg:#E4DFD1; --surface:#F2EEE3; --surface-2:#D7D0BC; --tile:#F2EEE3;
+  --ink:#2c2a25; --ink-mid:#565247; --ink-soft:#6b6558; --line:#C9C0A8;
+  --safe:#8fc78f; --safe-bg:#1e2b1e;
+  --flag:#e08a80; --flag-bg:#2e1c1a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; transition:background .25s,color .25s}
+h1,h2{font-family:'DM Serif Display',Georgia,serif; letter-spacing:0; margin:0}
+::selection{background:rgba(var(--accent-rgb),.3)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent-dark); outline-offset:2px}
+@media (prefers-reduced-motion: reduce){ *{animation-duration:.001ms !important; transition-duration:.001ms !important} }
+
+.rail{position:fixed; left:0; top:0; height:100vh; width:76px; z-index:40; display:flex; flex-direction:column; align-items:center; padding:22px 0; border-right:1px solid var(--line); background:var(--surface); overflow-y:auto; overflow-x:hidden; scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail-mark{width:40px; height:40px; border-radius:9px; background:#1E1B15; position:relative; flex:none; display:grid; place-items:center; box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.rail-mark svg{width:18px; height:18px}
+.rail-nav{list-style:none; margin:24px 0 0; padding:0; display:flex; flex-direction:column; gap:2px; align-items:center}
+.rail-nav a{writing-mode:vertical-rl; text-orientation:mixed; transform:rotate(180deg); font-family:'Inter',sans-serif; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); text-decoration:none; padding:9px 8px; border-radius:8px; display:flex; align-items:center; gap:6px}
+.rail-nav a:hover, .rail-nav a.active{background:var(--surface-2); color:var(--ink)}
+.rail-nav a::before{content:"\2022"; color:var(--accent-dark); font-size:.9rem}
+.rail-bottom{margin-top:auto; display:flex; flex-direction:column; align-items:center; gap:14px}
+.theme-btn{width:34px; height:34px; border-radius:8px; border:1px solid var(--line); background:var(--surface); color:var(--ink-soft); cursor:pointer; display:grid; place-items:center; font-size:.85rem}
+.theme-btn:hover{color:var(--ink); border-color:var(--accent-dark)}
+.rail-cta{writing-mode:vertical-rl; transform:rotate(180deg); text-decoration:none; background:var(--accent-dark); color:#fff; font-family:'Inter',sans-serif; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:14px 10px; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,.18)}
+@media (max-width:860px){
+  .rail{position:static; width:100%; height:auto; flex-direction:row; justify-content:space-between; border-right:none; border-bottom:1px solid var(--line); padding:14px 18px}
+  .rail-nav{flex-direction:row; margin:0; flex-wrap:wrap}
+  .rail-nav a{writing-mode:horizontal-tb; transform:none; padding:8px 10px}
+  .rail-bottom{margin-top:0; flex-direction:row}
+  .rail-cta{writing-mode:horizontal-tb; transform:none; padding:9px 14px}
+}
+.content{margin-left:76px}
+@media (max-width:860px){ .content{margin-left:0} }
+
+.progress-wrap{position:sticky; top:0; z-index:19; background:var(--bg); padding:10px 18px 8px; border-bottom:1px solid var(--line)}
+.progress-track{height:6px; background:var(--surface-2); border-radius:99px; overflow:hidden; max-width:640px; margin:0 auto}
+.progress-fill{height:100%; background:var(--clay); border-radius:99px; transition:width .35s ease; width:0%}
+.progress-label{max-width:640px; margin:6px auto 0; font-size:12px; color:var(--ink-soft); font-weight:600; display:flex; justify-content:space-between}
+
+main{max-width:640px; margin:0 auto; padding:28px 20px 90px}
+.screen{display:none; animation:fade .35s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
+
+.hook-badge{display:inline-flex; align-items:center; gap:6px; background:var(--surface-2); color:var(--accent-dark); font-weight:700; font-size:12.5px; padding:5px 12px; border-radius:99px; margin-bottom:18px; font-family:'Inter',sans-serif}
+body[data-mode="dark"] .hook-badge{color:var(--accent)}
+.hook h1{font-size:clamp(2.1rem,7vw,2.8rem); line-height:1.05; margin-bottom:14px}
+.hook h1 em{font-style:normal; color:var(--accent-dark)}
+body[data-mode="dark"] .hook h1 em{color:var(--accent)}
+.hook p.lede{font-size:1.05rem; color:var(--ink-mid); margin-bottom:22px; font-family:'Inter',sans-serif}
+.hook-facts{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:26px}
+.hook-fact{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 10px; text-align:center}
+.hook-fact .n{font-family:'DM Serif Display',serif; font-size:1.6rem; color:var(--accent-dark)}
+body[data-mode="dark"] .hook-fact .n{color:var(--accent)}
+.hook-fact .t{font-size:11.5px; color:var(--ink-soft); font-weight:600; margin-top:2px; font-family:'Inter',sans-serif}
+
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:10px; padding:15px 22px; font-size:16px; font-weight:700; cursor:pointer; border:none; width:100%; text-align:center; font-family:'Inter',sans-serif}
+.btn-primary{background:var(--accent-dark); color:#fff; box-shadow:0 4px 14px rgba(var(--accent-rgb),.35)}
+.btn-primary:hover{filter:brightness(1.12)}
+.hint-row{display:flex; align-items:center; gap:8px; margin-top:14px; font-size:13px; color:var(--ink-soft); justify-content:center; font-family:'Inter',sans-serif}
+
+.choose-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+@media (max-width:520px){ .choose-grid{grid-template-columns:1fr} }
+.choose-card{background:var(--surface); border:1.5px solid var(--line); border-radius:14px; padding:16px 16px; margin-bottom:0; cursor:pointer; transition:border-color .15s}
+.choose-card:hover{border-color:var(--accent-dark)}
+.choose-card .cc-label{font-family:'DM Serif Display',serif; font-size:1.05rem; margin-bottom:2px}
+.choose-card .cc-range{font-size:12.5px; color:var(--ink-soft); font-weight:600; font-family:'Inter',sans-serif}
+
+.zone-chip{display:inline-flex; align-items:center; gap:6px; background:var(--surface-2); color:var(--ink-mid); font-weight:700; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; padding:5px 11px; border-radius:99px; margin-bottom:16px; font-family:'Inter',sans-serif}
+.zone-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--clay)}
+
+.check-card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:24px 22px; box-shadow:0 2px 12px rgba(34,43,48,.08)}
+.check-card .verb{font-family:'Inter',sans-serif; font-size:12.5px; font-weight:700; color:var(--accent-dark); text-transform:uppercase; letter-spacing:.05em; margin-bottom:8px}
+body[data-mode="dark"] .check-card .verb{color:var(--accent)}
+.check-card h2{font-family:'DM Serif Display',serif; font-size:1.5rem; line-height:1.3; margin-bottom:10px; letter-spacing:0}
+.check-card .prompt{font-size:1rem; color:var(--ink-mid); margin-bottom:20px; font-family:'Inter',sans-serif}
+.check-card .prompt strong{color:var(--ink)}
+.opts{display:flex; flex-direction:column; gap:10px; margin-bottom:4px}
+.opt{display:flex; align-items:center; gap:12px; background:var(--tile); border:1.5px solid var(--line); border-radius:12px; padding:14px 16px; cursor:pointer; font-size:15px; font-weight:600; color:var(--ink); font-family:'Inter',sans-serif; transition:border-color .15s, background .15s}
+.opt:hover{border-color:var(--accent-dark)}
+.opt .ic{width:22px;height:22px;border-radius:50%;border:2px solid var(--line); flex:none; display:flex;align-items:center;justify-content:center; font-size:13px; font-weight:800; color:transparent}
+.opt.selected.safe{background:var(--safe-bg); border-color:var(--safe)}
+.opt.selected.safe .ic{border-color:var(--safe); color:var(--safe)}
+.opt.selected.flag{background:var(--flag-bg); border-color:var(--flag)}
+.opt.selected.flag .ic{border-color:var(--flag); color:var(--flag)}
+.change-hint{font-size:12.5px; color:var(--ink-soft); margin:10px 0 0; font-family:'Inter',sans-serif}
+
+.reveal{margin-top:18px; border-radius:12px; padding:16px 18px; border-left:4px solid var(--accent-dark); background:var(--surface-2); display:none; font-family:'Inter',sans-serif}
+.reveal.show{display:block; animation:fade .3s ease}
+.reveal .rk{font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-dark); margin-bottom:6px}
+body[data-mode="dark"] .reveal .rk{color:var(--accent)}
+.reveal.good{border-left-color:var(--safe); background:var(--safe-bg)}
+.reveal.good .rk{color:var(--safe)}
+.reveal.bad{border-left-color:var(--flag); background:var(--flag-bg)}
+.reveal.bad .rk{color:var(--flag)}
+.reveal p{margin:0 0 8px; font-size:14.5px; color:var(--ink-mid)}
+.reveal p:last-child{margin-bottom:0}
+.reveal .src{font-size:12.5px; color:var(--ink-soft); font-style:italic}
+
+.nav-row{display:flex; gap:10px; margin-top:22px}
+.nav-row .btn{flex:1}
+.nav-back{background:transparent; color:var(--ink-soft); border:none; font-size:13px; font-weight:600; cursor:pointer; padding:8px; margin-top:10px; width:100%; text-align:center; font-family:'Inter',sans-serif}
+
+.result-head{text-align:center; margin-bottom:24px}
+.result-head .kicker{font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); font-family:'Inter',sans-serif}
+.result-head h1{font-size:2rem; margin:8px 0 4px}
+.result-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:22px 0 26px}
+.rstat{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 8px; text-align:center}
+.rstat .n{font-family:'DM Serif Display',serif; font-size:2rem}
+.rstat.total .n{color:var(--ink)}
+.rstat.safe .n{color:var(--safe)}
+.rstat.flag .n{color:var(--flag)}
+.rstat .t{font-size:11.5px; color:var(--ink-soft); font-weight:600; margin-top:2px; font-family:'Inter',sans-serif}
+
+.section-h{font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); margin:26px 0 12px; font-family:'Inter',sans-serif}
+.finding{display:flex; gap:12px; padding:13px 0; border-bottom:1px solid var(--line); font-family:'Inter',sans-serif}
+.finding:last-child{border-bottom:none}
+.finding .fic{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.finding.flag .fic{background:var(--flag-bg); color:var(--flag)}
+.finding.safe .fic{background:var(--safe-bg); color:var(--safe)}
+.finding .ft{font-weight:700; font-size:14.5px; margin-bottom:2px}
+.finding .fd{font-size:13.5px; color:var(--ink-soft); line-height:1.5}
+
+.bridge{background:linear-gradient(160deg,var(--accent-dark),#2A2A20); color:#fff; border-radius:18px; padding:26px 22px; margin:24px 0 20px}
+.bridge .bk{font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--clay); font-family:'Inter',sans-serif}
+.bridge h3{font-family:'DM Serif Display',serif; font-size:1.5rem; margin:8px 0 12px; line-height:1.3; letter-spacing:0}
+.bridge p{font-size:14.5px; color:rgba(255,255,255,.82); margin:0 0 14px; font-family:'Inter',sans-serif}
+.bridge .btn-primary{background:var(--clay); color:#fff}
+.bridge .note{font-size:11.5px; color:rgba(255,255,255,.45); margin-top:10px; text-align:center; font-family:'Inter',sans-serif}
+.btn-soon{background:transparent !important; color:rgba(255,255,255,.6) !important; border:1.5px dashed rgba(255,255,255,.35); cursor:default; pointer-events:none; box-shadow:none !important}
+.soon-note{display:none; font-size:12.5px; color:rgba(255,255,255,.55); margin-top:10px; font-family:'Inter',sans-serif}
+
+.restart-row{text-align:center; margin-top:8px}
+.restart-row button{background:none; border:none; color:var(--ink-soft); font-size:13px; font-weight:600; text-decoration:underline; cursor:pointer; font-family:'Inter',sans-serif}
+.disclaimer{font-size:12px; color:var(--ink-soft); text-align:center; margin-top:30px; padding-top:18px; border-top:1px solid var(--line); line-height:1.6; font-family:'Inter',sans-serif}
+</style>
+<style>
+/* The Snag Tag - shared look for every page (Bold Shelves + red-pen notes).
+   Loaded after each page's own styles, so it wins. Each page keeps its own --accent (collection colour). */
+:root{
+  --bg:#F3F5EF; --surface:#FFFFFF; --surface-2:#E4EADD;
+  --ink:#1F241D; --ink-soft:#4F574B; --ink-faint:#727A6D;
+  --line:#D3DACB; --line-soft:#E2E8DC; --tag-string:#BFC7B6;
+  --pen:#C2412D; --tape:rgba(214,196,150,.55); --grid:rgba(31,36,29,.045);
+  --shadow:0 2px 0 rgba(31,36,29,.08); --shadow-tag:4px 4px 0 var(--ink);
+  --st-fd:"DM Serif Display",Georgia,serif; --st-fb:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --st-fh:"Caveat","Segoe Print","Bradley Hand",cursive;
+}
+:root[data-theme="dark"]{
+  --bg:#1C1E1A; --surface:#252822; --surface-2:#2C3029;
+  --ink:#EEF1EA; --ink-soft:#C3C9BC; --ink-faint:#9AA192;
+  --line:#3B4036; --line-soft:#33382F; --tag-string:#55604F;
+  --pen:#F08A6E; --tape:rgba(214,196,150,.25); --grid:rgba(238,241,234,.04);
+  color-scheme:dark;
+}
+body{background:var(--bg); color:var(--ink); font-family:var(--st-fb)}
+h1,h2,h3{font-family:var(--st-fd); font-weight:400; color:var(--ink); letter-spacing:0}
+.mono{font-family:var(--st-fb)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* page frame: the old side rail is gone */
+.content{margin-left:0!important}
+.swrap{max-width:1180px; margin:0 auto; padding-left:max(18px,env(safe-area-inset-left,0px)); padding-right:max(18px,env(safe-area-inset-right,0px))}
+
+/* red pen */
+.pen{font-family:var(--st-fh); color:var(--pen); font-size:1.4rem; line-height:1.1; font-weight:500}
+svg.ink{overflow:visible; fill:none; stroke:var(--pen); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round}
+svg.ink path{vector-effect:non-scaling-stroke}
+.js svg.draw path{stroke-dasharray:var(--l); stroke-dashoffset:var(--l)}
+.js svg.draw.in path{stroke-dashoffset:0; transition:stroke-dashoffset .9s cubic-bezier(.6,.1,.3,1)}
+svg.mover{position:absolute; left:0; top:0; width:0; height:0; pointer-events:none; z-index:2; stroke-width:2; transition:left .5s cubic-bezier(.5,0,.2,1.25),top .5s cubic-bezier(.5,0,.2,1.25),width .5s cubic-bezier(.5,0,.2,1.25),height .5s cubic-bezier(.5,0,.2,1.25),transform .5s}
+svg.mover.moving{transform:rotate(-3deg)}
+
+/* header */
+header.site{position:sticky; top:0; z-index:50; background:color-mix(in srgb,var(--bg) 94%,transparent); backdrop-filter:blur(8px); border-bottom:2px solid var(--ink); font-family:var(--st-fb)}
+header.site .swrap{display:flex; align-items:center; gap:20px; padding-block:12px}
+header.site .logo{display:flex; align-items:center; gap:10px; text-decoration:none; font-family:var(--st-fd); font-size:1.35rem; color:var(--ink)}
+header.site nav.main{position:relative; display:flex; gap:20px; margin-left:auto; flex-wrap:wrap; align-items:center}
+header.site nav.main a{text-decoration:none; color:var(--ink-soft); font-weight:500; font-size:.95rem}
+header.site nav.main a:hover{color:var(--ink)}
+header.site .menu-btn{display:none; margin-left:auto; background:var(--surface); color:var(--ink); border:1.5px solid var(--ink); border-radius:4px; padding:7px 12px; cursor:pointer; font:inherit}
+@media (max-width:860px){
+  header.site nav.main{display:none; position:absolute; top:100%; left:0; right:0; background:var(--bg); border-bottom:2px solid var(--ink); flex-direction:column; align-items:flex-start; gap:0; padding:8px 18px}
+  header.site nav.main.open{display:flex}
+  header.site nav.main a{padding:10px 0}
+  header.site nav.main svg.mover{display:none}
+  header.site .menu-btn{display:block}
+}
+
+/* "on this page" bar */
+nav.subnav{position:sticky; top:62px; z-index:45; background:var(--surface); border-bottom:2px solid var(--line); font-family:var(--st-fb)}
+nav.subnav .swrap{position:relative; display:flex; align-items:center; gap:22px; padding-block:9px; overflow-x:auto; scrollbar-width:none}
+nav.subnav .swrap::-webkit-scrollbar{display:none}
+nav.subnav .pen{font-size:1.2rem; white-space:nowrap; transform:rotate(-2deg)}
+nav.subnav a{text-decoration:none; color:var(--ink-soft); font-weight:500; font-size:.9rem; white-space:nowrap}
+nav.subnav a:hover,nav.subnav a.on{color:var(--ink)}
+nav.subnav svg.mover{stroke-width:1.8}
+@media (max-width:860px){nav.subnav{position:static}}
+
+/* hero */
+.hero{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size:28px 28px}
+.hero .kicker,.kicker{font-family:var(--st-fh)!important; font-size:1.45rem!important; letter-spacing:0!important; text-transform:none!important; color:var(--pen)!important; transform:rotate(-1.5deg); transform-origin:left; display:inline-block}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4rem); line-height:1.06}
+.hero h1 em{font-style:italic; color:var(--accent)}
+
+/* buttons */
+.hero-cta,.floating-cta,.btn,.btn-primary,.rail-cta{font-family:var(--st-fb)!important; font-weight:600; font-size:1rem!important; letter-spacing:0!important; text-transform:none!important; border-radius:4px!important}
+.hero-cta,.btn-primary,.floating-cta{border:2px solid var(--ink)!important; box-shadow:4px 4px 0 var(--ink)!important; transition:transform .15s,box-shadow .15s}
+.hero-cta:hover,.btn-primary:hover{transform:translate(-1px,-1px); box-shadow:6px 6px 0 var(--ink)!important}
+.hero-cta[style*="transparent"]{box-shadow:none!important; border:2px solid var(--ink)!important; color:var(--ink)!important}
+.hero-cta{margin-right:10px}
+
+/* small labels: no more grey monospace capitals */
+.eyebrow,.door-badge,.p-range,.rescue-eyebrow,.cat-num,.m-num,.trail-steps li b{font-family:var(--st-fb)!important; letter-spacing:0!important; text-transform:none!important; font-weight:600}
+.door-badge{font-size:.85rem!important}
+.shell > .brand{font-family:var(--st-fh)!important; font-size:1.4rem!important; letter-spacing:0!important; text-transform:none!important; color:var(--pen)!important}
+.shell > .brand .dot{display:none}
+.topbar .brand{display:none}
+.topbar{justify-content:flex-start!important}
+
+/* cards: square corners, 2px edges, collection colour on top */
+.challenge-card,.rec,.product-row,.compare div,.faq details,.proof figure,.trail-steps li,.catalogue-note .strip,.module,.rescue-card,.cta-card,.ledger-item,.category,.toc{border-radius:4px!important; border-width:2px!important}
+.challenge-card,.rec{border-top:7px solid var(--g,var(--accent))!important; background:var(--surface)}
+.challenge-card:hover{transform:translate(-2px,-2px)!important; box-shadow:4px 4px 0 var(--ink)!important; border-color:var(--ink)!important; border-top-color:var(--g,var(--accent))!important}
+.challenge-card .go{font-family:var(--st-fb)!important; font-weight:600; color:var(--ink)!important}
+.faq details[open]{border-color:var(--ink)}
+.p-links a{font-family:var(--st-fb)!important; font-weight:600; font-size:.9rem!important; letter-spacing:0!important; border-radius:4px!important}
+.door-head h2{font-size:1.9rem}
+.door{border-top-width:2px!important}
+
+/* free check first, then buy: red pen numbers */
+.p-links{align-items:center}
+.p-links a.free{background:transparent!important; border:0!important; border-bottom:2px solid var(--pen)!important; border-radius:0!important; padding:2px 0!important; margin-right:34px; position:relative}
+.p-links a.free::after{content:""; position:absolute; right:-31px; top:50%; width:26px; height:14px; margin-top:-7px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 16'%3E%3Cpath d='M2 10 C 9 4, 17 13, 26 7 M20 3 L27 7 L21 12' fill='none' stroke='%23C2412D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+.p-links a.free::before,.p-links a.pro::before{font-family:var(--st-fh); font-size:1.3rem; line-height:0; margin-right:6px; color:var(--pen); font-weight:500}
+.p-links a.free::before{content:"1"}
+.rec .p-links a.pro::before,.product-row .p-links a.pro::before{content:"2"; color:inherit}
+.door-body{padding-top:34px; position:relative}
+.door-body > .challenge-card::before{content:"1  Start here, it's free"; position:absolute; top:-36px; left:2px; font-family:var(--st-fh); font-size:1.4rem; color:var(--pen); transform:rotate(-2deg); white-space:nowrap}
+.door-body > .product-list::before{content:"2  Then pick the full tool"; display:block; margin-top:-36px; margin-bottom:6px; padding-left:40px; min-height:30px; font-family:var(--st-fh); font-size:1.4rem; color:var(--pen); transform:rotate(-1deg); background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 24'%3E%3Cpath d='M2 20 C 10 6, 20 4, 30 10 M23 4 L31 10 L24 16' fill='none' stroke='%23C2412D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat left 4px/32px 22px}
+@media (max-width:860px){.door-body > .product-list::before{margin-top:6px}}
+
+/* taped note */
+.catalogue-note .strip{position:relative; border-color:var(--ink)!important; transform:rotate(-.4deg)}
+.catalogue-note .strip::before{content:""; position:absolute; top:-12px; left:50%; width:100px; height:24px; margin-left:-50px; background:var(--tape); transform:rotate(-3deg)}
+
+/* free-check progress bar sits under the sticky header */
+.progress-wrap{top:62px!important}
+
+/* floating button */
+.floating-cta{background:var(--accent); color:var(--accent-ink)}
+
+/* footer */
+footer.site{border-top:2px solid var(--ink)!important; padding:32px 0 40px!important; color:var(--ink-soft); font-size:.88rem; font-family:var(--st-fb); background:var(--bg)}
+footer.site .swrap{display:grid; gap:14px}
+footer.site .links{display:flex; gap:10px 18px; flex-wrap:wrap; align-items:center}
+footer.site a{color:inherit}
+footer.site .theme{background:none; border:1.5px solid var(--line); border-radius:4px; padding:2px 10px; cursor:pointer; font:inherit; font-size:.85rem; color:var(--ink-soft)}
+
+/* readable answers in dark mode */
+:root[data-theme="dark"]{--accent:#9db089; --accent-rgb:157,176,137; --tile:#2C3029; --ink-mid:#C3C9BC; --safe:#8fc78f; --safe-bg:#1e2b1e; --flag:#e08a80; --flag-bg:#2e1c1a}
+:root[data-theme="dark"] :is(.hook h1 em,.hook-badge,.hook-fact .n,.check-card .verb,.reveal .rk){color:var(--accent)}
+:root[data-theme="dark"] .reveal.good .rk{color:var(--safe)}
+:root[data-theme="dark"] .reveal.bad .rk{color:var(--flag)}
+</style>
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("stt-theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+</head>
+<body data-mode="light">
+
+<header class="site"><div class="swrap">
+  <a class="logo" href="https://thesnagtag.com/" aria-label="The Snag Tag home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M6 4h12l8 8v14H6z" fill="#8A5B70"/><circle cx="12" cy="10" r="2.6" fill="var(--bg)"/><path d="M12 10 C 4 2, 2 12, 1 20" stroke="var(--tag-string)" stroke-width="1.6" fill="none"/></svg>The Snag Tag</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+  <nav class="main" id="mainNav" aria-label="Main"><a href="https://thesnagtag.com/#free">Free checks</a><a href="https://thesnagtag.com/#find">Find my tool</a><a href="https://thesnagtag.com/#shop">All products</a><a href="https://thesnagtag.com/#about">About</a><a href="https://thesnagtag.com/#faq">FAQ</a></nav>
+</div></header>
+<button id="themeToggle" type="button" hidden aria-hidden="true"></button><button id="modeToggle" type="button" hidden aria-hidden="true"></button>
+
+<div class="content">
+<div class="progress-wrap" id="progressWrap" style="display:none">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label"><span id="progressText">Check 1</span><span id="progressPct">0%</span></div>
+</div>
+
+<main>
+
+  <section class="screen active" id="screen-hook">
+    <div class="hook">
+      <span class="hook-badge">🦃 For the one cooking on Thanksgiving</span>
+      <h1>Everyone is cooking at once. Is the kitchen <em>under control?</em></h1>
+      <p class="lede">Real checks, pulled from The Snag Tag's own Thanksgiving Safety Planner. No signup, no fear-mongering - just a fast, honest look at your plans.</p>
+      <div class="hook-facts">
+        <div class="hook-fact"><div class="n">4</div><div class="t">real checks</div></div>
+        <div class="hook-fact"><div class="n">~2</div><div class="t">minutes</div></div>
+        <div class="hook-fact"><div class="n">Free</div><div class="t">to start</div></div>
+      </div>
+      <button class="btn btn-primary" id="startBtn" type="button">Start the Check &rarr;</button>
+      <div class="hint-row">Free. No account. Your answers stay on this device.</div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-check">
+    <span class="zone-chip"><span class="dot"></span><span id="chkZone">Zone</span></span>
+    <div class="check-card">
+      <div class="verb" id="chkVerb">Check</div>
+      <h2 id="chkTitle"></h2>
+      <p class="prompt" id="chkPrompt"></p>
+      <div class="opts" id="chkOpts"></div>
+      <p class="change-hint">Pick either one - you can change your answer any time before you move on.</p>
+      <div class="reveal" id="chkReveal">
+        <div class="rk" id="revealKicker">Here's what actually matters</div>
+        <p id="revealWhy"></p>
+        <p id="revealHow"></p>
+        <p class="src" id="revealSrc"></p>
+      </div>
+      <div class="nav-row" id="chkNavRow" style="display:none">
+        <button class="btn btn-primary" id="chkNextBtn" type="button">Next check &rarr;</button>
+      </div>
+    </div>
+    <button class="nav-back" id="chkBackBtn" type="button">&larr; back</button>
+  </section>
+
+  <section class="screen" id="screen-result">
+    <div class="result-head">
+      <div class="kicker">Your Thanksgiving Safety Check</div>
+      <h1 id="resultHeadline">Here's what you found</h1>
+    </div>
+
+    <div class="result-stats">
+      <div class="rstat total"><div class="n" id="statTotal">0</div><div class="t">checked today</div></div>
+      <div class="rstat safe"><div class="n" id="statSafe">0</div><div class="t">already sorted</div></div>
+      <div class="rstat flag"><div class="n" id="statFlag">0</div><div class="t">need attention</div></div>
+    </div>
+
+    <div class="section-h">What to check today</div>
+    <div id="findingsFlag"></div>
+
+    <div class="section-h">Already sorted</div>
+    <div id="findingsSafe"></div>
+
+    <div class="bridge">
+      <div class="bk">The complete system</div>
+      <h3 id="bridgeHeadline">You found the gaps. Here's what closes them.</h3>
+      <p id="bridgeBody"></p>
+      <a class="btn btn-primary" id="proBtn" href="#" target="_blank" rel="noopener">Get Planner &rarr;</a>
+      <div class="note">One-time purchase. Opens without internet after the first visit. Any device, no subscription.</div>
+    </div>
+
+    <div class="restart-row"><button id="restartBtn" type="button">&#8634; Start the check again</button></div>
+
+    <div class="restart-row" style="margin-top:14px"><a href="https://thesnagtag.com/" style="color:var(--ink-soft);font-size:13px;font-weight:600">More free checks at thesnagtag.com</a></div>
+
+    <div class="disclaimer">This is educational general safety guidance from The Snag Tag, a NEBOSH &amp; OSHA trained HSE professional - not medical advice or a substitute for local fire code, venue rules, or event permit requirements. Always use your own judgement and confirm jurisdiction-specific figures locally.</div>
+  </section>
+
+</main>
+</div>
+
+<script>
+const PRODUCTS = {
+  "thanksgiving": {
+    "label": "Thanksgiving",
+    "gumroadUrl": "https://snagtag.gumroad.com/l/thanksgiving-safety-planner",
+    "checks": [
+      {
+        "zone": "Turkey fryer",
+        "verb": "Think back",
+        "title": "If you fry the turkey, will it be fully thawed, dry and outdoors?",
+        "prompt": "Ice or water in <strong>hot oil</strong> is the danger.",
+        "yes": "Yes, or no frying at mine",
+        "no": "Not sure",
+        "why": "A partly frozen or wet turkey causes violent oil splatter when it is lowered in.",
+        "how": "Allow roughly 24 hours of thawing per 2 kg (4-5 lb), and pat it dry. Fry outdoors on a flat surface, well away from the house, never on a deck, porch or in a garage, and never leave it unattended.",
+        "src": "Source: USDA / US CPSC turkey fryer guidance. From the Thanksgiving Safety Planner."
+      },
+      {
+        "zone": "Turkey",
+        "verb": "Go check",
+        "title": "Will you check the turkey with a food thermometer?",
+        "prompt": "Looking done is <strong>not the same</strong> as safe.",
+        "yes": "Yes, or no turkey",
+        "no": "No, I go by time or colour",
+        "why": "The only way to know the inside is hot enough is to measure it.",
+        "how": "Measure the thickest part of the thigh. It must reach at least 74°C (165°F).",
+        "src": "Source: USDA guidance. From the Thanksgiving Safety Planner."
+      },
+      {
+        "zone": "Leftovers",
+        "verb": "Think back",
+        "title": "Will leftovers be in the fridge within 2 hours of serving?",
+        "prompt": "The long chat after dinner is when <strong>the clock runs</strong>.",
+        "yes": "Yes, someone has that job",
+        "no": "Probably later than that",
+        "why": "Buffet-style food is one of the most common sources of foodborne illness at gatherings, because food sits at room temperature far longer than anyone realises.",
+        "how": "Use shallow containers so food cools quickly, get it into the fridge within 2 hours, and reheat it to 74°C (165°F) before eating it again.",
+        "src": "Source: USDA / US FDA guidance. From the Thanksgiving Safety Planner."
+      },
+      {
+        "zone": "Full house",
+        "verb": "Go look",
+        "title": "Is there a clear path through the busy rooms, with no loose cords?",
+        "prompt": "Look for the <strong>warming tray cord</strong> and the tablecloth edge.",
+        "yes": "Yes, clear",
+        "no": "Not checked yet",
+        "why": "Trip hazards, seating near heat, and long standing periods are rarely considered when planning a gathering, yet falls are a leading cause of injury at family events.",
+        "how": "Keep a clear path for anyone who walks less easily, and keep tablecloth edges and warming tray cords where young children cannot pull them.",
+        "src": "Source: general fall-prevention best practice. From the Thanksgiving Safety Planner."
+      }
+    ]
+  }
+};
+
+const STORE_KEY = 'snagtag-vo8265SC-check';
+let state = { idx:0, answers:[], started:false, product:null };
+let CHECKS = [];
+
+function loadState(){
+  try{ const raw = localStorage.getItem(STORE_KEY); if(raw){ const s = JSON.parse(raw); if(s && Array.isArray(s.answers)) state = s; } }catch(e){}
+  if(state.product && PRODUCTS[state.product]) CHECKS = PRODUCTS[state.product].checks;
+}
+function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('progressWrap').style.display = (id==='screen-check') ? 'block' : 'none';
+  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+}
+
+const PRODUCT_KEY = 'thanksgiving';
+function startCheck(){
+  state = { idx:0, answers:[], started:true, product:PRODUCT_KEY };
+  CHECKS = PRODUCTS[PRODUCT_KEY].checks;
+  saveState();
+  renderCheck(); show('screen-check');
+}
+
+function renderCheck(){
+  const i = state.idx;
+  const c = CHECKS[i];
+  document.getElementById('chkZone').textContent = c.zone;
+  document.getElementById('chkVerb').textContent = c.verb;
+  document.getElementById('chkTitle').textContent = c.title;
+  document.getElementById('chkPrompt').innerHTML = c.prompt;
+  document.getElementById('progressText').textContent = 'Check ' + (i+1) + ' of ' + CHECKS.length;
+  document.getElementById('progressPct').textContent = Math.round(((i)/CHECKS.length)*100) + '%';
+  document.getElementById('progressFill').style.width = ((i)/CHECKS.length*100) + '%';
+
+  const opts = document.getElementById('chkOpts');
+  opts.innerHTML = '';
+  const answered = state.answers[i] !== undefined && state.answers[i] !== null;
+
+  [['yes', c.yes, true], ['no', c.no, false]].forEach(([key,label,isSafe])=>{
+    const div = document.createElement('div');
+    div.className = 'opt';
+    const isSelected = answered && state.answers[i] === isSafe;
+    div.innerHTML = '<span class="ic">'+(isSelected ? '✓' : '')+'</span><span>'+label+'</span>';
+    if(isSelected) div.classList.add('selected', isSafe ? 'safe':'flag');
+    div.addEventListener('click', ()=>{
+      state.answers[i] = isSafe;
+      saveState();
+      renderCheck();
+      applyReveal(c, isSafe);
+      document.getElementById('chkNavRow').style.display = 'flex';
+      document.getElementById('chkNextBtn').textContent = (i === CHECKS.length-1) ? 'See my results →' : 'Next check →';
+    });
+    opts.appendChild(div);
+  });
+
+  const rv = document.getElementById('chkReveal');
+  if(answered){
+    applyReveal(c, state.answers[i]);
+    document.getElementById('chkNavRow').style.display = 'flex';
+    document.getElementById('chkNextBtn').textContent = (i === CHECKS.length-1) ? 'See my results →' : 'Next check →';
+  } else {
+    rv.classList.remove('show');
+    document.getElementById('chkNavRow').style.display = 'none';
+  }
+  document.getElementById('chkBackBtn').style.visibility = (i===0) ? 'hidden' : 'visible';
+}
+
+function applyReveal(c, isSafe){
+  const rv = document.getElementById('chkReveal');
+  rv.classList.add('show');
+  rv.classList.toggle('good', !!isSafe);
+  rv.classList.toggle('bad', !isSafe);
+  const kicker = document.getElementById('revealKicker');
+  const line1 = document.getElementById('revealWhy');
+  const line2 = document.getElementById('revealHow');
+  if(isSafe){
+    kicker.textContent = '✓ Good - that\'s sorted';
+    line1.textContent = c.why;
+    line2.textContent = 'Keep it that way.';
+  } else {
+    kicker.textContent = '⚠ Worth acting on - here\'s why';
+    line1.textContent = c.why;
+    line2.textContent = c.how;
+  }
+  document.getElementById('revealSrc').textContent = c.src;
+}
+
+document.getElementById('chkNextBtn').addEventListener('click', ()=>{
+  if(state.idx < CHECKS.length-1){
+    state.idx++; saveState(); renderCheck(); show('screen-check');
+  } else {
+    document.getElementById('progressFill').style.width = '100%';
+    renderResult(); show('screen-result');
+  }
+});
+document.getElementById('chkBackBtn').addEventListener('click', ()=>{
+  if(state.idx>0){ state.idx--; saveState(); renderCheck(); show('screen-check'); }
+});
+document.getElementById('startBtn').addEventListener('click', startCheck);
+document.getElementById('restartBtn').addEventListener('click', startCheck);
+
+function renderResult(){
+  const p = PRODUCTS[state.product];
+  const total = CHECKS.length;
+  const safeCount = state.answers.filter(a=>a===true).length;
+  const flagCount = state.answers.filter(a=>a===false).length;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statSafe').textContent = safeCount;
+  document.getElementById('statFlag').textContent = flagCount;
+
+  document.getElementById('resultHeadline').textContent =
+    flagCount === 0 ? total + ' for ' + total + ' - genuinely well done' :
+    flagCount <= 1 ? 'Close. One thing to sort today' :
+    'You just found real gaps';
+
+  const flagWrap = document.getElementById('findingsFlag');
+  const safeWrap = document.getElementById('findingsSafe');
+  flagWrap.innerHTML = ''; safeWrap.innerHTML = '';
+  if(flagCount===0){ flagWrap.innerHTML = '<p style="font-size:14px;color:var(--ink-soft);font-family:Inter,sans-serif">Nothing flagged today - see the sorted list below.</p>'; }
+  CHECKS.forEach((c,i)=>{
+    const isSafe = state.answers[i]===true;
+    const div = document.createElement('div');
+    div.className = 'finding ' + (isSafe?'safe':'flag');
+    div.innerHTML = '<div class="fic">'+(isSafe?'✓':'!')+'</div><div><div class="ft">'+c.title.replace(/\?$/,'')+'</div><div class="fd">'+(isSafe? 'Sorted - keep it that way.' : c.how)+'</div></div>';
+    (isSafe ? safeWrap : flagWrap).appendChild(div);
+  });
+
+  const bridgeBody = flagCount === 0
+    ? 'You\'re sorted on all ' + total + ' of today\'s highest-priority checks for ' + p.label + '. The full planner covers 19 hazard types, not just the ones you saw today.'
+    : 'Today\'s check found ' + flagCount + ' real thing' + (flagCount===1?'':'s') + ' worth acting on for ' + p.label + '. The full planner turns your whole event into one checklist, not just the gaps you saw today.';
+  document.getElementById('bridgeBody').textContent = bridgeBody;
+
+  const proBtn = document.getElementById('proBtn');
+  const soonNote = document.getElementById('proSoonNote');
+  if(p.gumroadUrl === '#'){
+    proBtn.removeAttribute('href');
+    proBtn.classList.add('btn-soon');
+    proBtn.setAttribute('aria-disabled', 'true');
+    proBtn.textContent = 'Coming soon to Gumroad';
+    if(soonNote) soonNote.style.display = 'block';
+  } else {
+    proBtn.href = p.gumroadUrl;
+    proBtn.classList.remove('btn-soon');
+    proBtn.removeAttribute('aria-disabled');
+    proBtn.textContent = "Get the Thanksgiving Safety Planner →";
+    if(soonNote) soonNote.style.display = 'none';
+  }
+}
+
+function applyMode(m){
+  document.body.setAttribute('data-mode', m);
+  document.getElementById('modeToggle').textContent = m==='dark' ? '☀️' : '🌙';
+  try{ localStorage.setItem(STORE_KEY+'-mode', m); }catch(e){}
+}
+document.getElementById('modeToggle').addEventListener('click', ()=>{
+  applyMode(document.body.getAttribute('data-mode')==='dark' ? 'light' : 'dark');
+});
+(function initMode(){
+  let m = 'light';
+  try{ m = localStorage.getItem(STORE_KEY+'-mode') || 'light'; }catch(e){}
+  applyMode(m);
+})();
+
+loadState();
+if(state.started && state.product && state.idx < CHECKS.length && !(state.answers.length===CHECKS.length && state.answers.every(a=>a!==undefined))){
+  renderCheck(); show('screen-check');
+} else if(state.started && state.product && state.answers.length===CHECKS.length && state.answers.every(a=>a!==undefined && a!==null)){
+  renderResult(); show('screen-result');
+}
+</script>
+<footer class="site"><div class="swrap">
+  <nav class="links" aria-label="Collections"><a href="https://thesnagtag.com/beneath-the-surface/">Beneath the Surface</a><a href="https://thesnagtag.com/pre-home-inspection/">Pre-Home Inspection</a><a href="https://thesnagtag.com/safelife-age-group/">SafeLife Age Groups</a><a href="https://thesnagtag.com/safelife-situations/">SafeLife Situations</a><a href="https://thesnagtag.com/life-legacy-vault/">Life &amp; Legacy Vault</a><a href="https://thesnagtag.com/event-safety-planner/">Event Safety Planner</a></nav>
+  <div class="links"><a href="https://thesnagtag.com/">Home</a><a href="https://snagtag.gumroad.com" target="_blank" rel="noopener">Gumroad store</a><a href="https://thesnagtag.com/#free">Free checks</a><a href="https://thesnagtag.com/#faq">FAQ</a><button type="button" id="themeBtn" class="theme" aria-pressed="false">Dark mode</button></div>
+  <p>The Snag Tag. Created by a NEBOSH and OSHA qualified HSE professional. Educational guidance only. It is not an on-site inspection and not medical, legal or financial advice. Always follow your local rules and the maker's instructions. For gas, electrics, structural concerns or anything urgent, call a qualified specialist or your local emergency services.</p>
+</div></footer>
+<script>
+/* The Snag Tag - shared header, footer and red-pen behaviour for inner pages */
+(function(){
+  var doc=document.documentElement; doc.classList.add('js');
+  var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  var $=function(s){return document.querySelector(s)};
+
+  // light by default, optional dark
+  var tb=$('#themeBtn');
+  function setTheme(t){doc.setAttribute('data-theme',t);if(tb)tb.setAttribute('aria-pressed',String(t==='dark'))}
+  setTheme(store.get('stt-theme')||'light');
+  if(tb)tb.addEventListener('click',function(){var t=doc.getAttribute('data-theme')==='dark'?'light':'dark';setTheme(t);store.set('stt-theme',t)});
+
+  // phone menu
+  var mb=$('#menuBtn'),nav=$('#mainNav');
+  if(mb&&nav){mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',String(o))})}
+
+  // red pen circle that slides to whatever you pick
+  var RING='M150 5 C 60 3, 6 18, 8 42 C 10 66, 90 77, 160 75 C 240 73, 296 60, 292 36 C 288 13, 210 3, 116 10';
+  function makePen(box,px,py){
+    var s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('class','ink draw mover');s.setAttribute('viewBox','0 0 300 80');s.setAttribute('preserveAspectRatio','none');s.setAttribute('aria-hidden','true');
+    s.innerHTML='<path d="'+RING+'"/>';
+    var p=s.firstChild;p.style.setProperty('--l',1400);
+    p.addEventListener('transitionend',function(e){if(e.propertyName==='stroke-dashoffset')p.style.strokeDasharray='none'});
+    box.appendChild(s);
+    var cur=null;
+    var pen={to:function(t,instant){
+      if(!t)return;cur=t;
+      var b=box.getBoundingClientRect(),r=t.getBoundingClientRect();if(!r.width)return;
+      if(instant)s.style.transition='none';
+      else if(s.style.left){s.classList.add('moving');setTimeout(function(){s.classList.remove('moving')},450)}
+      s.style.left=(r.left-b.left-box.clientLeft+box.scrollLeft-px)+'px';s.style.top=(r.top-b.top-box.clientTop-py)+'px';
+      s.style.width=(r.width+2*px)+'px';s.style.height=(r.height+2*py)+'px';
+      if(instant){s.getBoundingClientRect();s.style.transition=''}
+      if(!s.classList.contains('in'))requestAnimationFrame(function(){s.classList.add('in')});
+    },redo:function(){if(cur)pen.to(cur,true)}};
+    return pen;
+  }
+  var pens=[];
+  // main menu: circle on "Free checks", follows the link you point at
+  if(nav){
+    var links=[].slice.call(nav.querySelectorAll('a')),home=links[0],np=makePen(nav,12,9);pens.push(np);
+    np.to(home,true);
+    links.forEach(function(a){a.addEventListener('mouseenter',function(){np.to(a)});a.addEventListener('focus',function(){np.to(a)})});
+    nav.addEventListener('mouseleave',function(){np.to(home)});
+  }
+  // "on this page" bar: follows your click and your scrolling
+  var sub=$('nav.subnav .swrap');
+  if(sub){
+    var sl=[].slice.call(sub.querySelectorAll('a')),sp=makePen(sub,10,7),lock=0;pens.push(sp);
+    var setOn=function(a,instant){sl.forEach(function(x){x.classList.toggle('on',x===a)});sp.to(a,instant)};
+    sl.forEach(function(a){a.addEventListener('click',function(){setOn(a);lock=Date.now()+1300})});
+    var spy=function(){
+      if(Date.now()<lock||!sl.length)return;
+      var pick=sl[0];
+      sl.forEach(function(a){var id=a.getAttribute('href');var el=id&&id.charAt(0)==='#'&&id.length>1?document.getElementById(id.slice(1)):null;if(el&&el.getBoundingClientRect().top<=innerHeight*.35)pick=a});
+      if(!pick.classList.contains('on'))setOn(pick);
+    };
+    addEventListener('scroll',spy,{passive:true});
+    if(sl.length){setOn(sl[0],true);spy()}
+  }
+  var redo=function(){pens.forEach(function(p){p.redo()})};
+  addEventListener('resize',redo);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redo);
+})();
+</script>
+</body>
+</html>
